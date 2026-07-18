@@ -1,7 +1,7 @@
 # Valores por defecto del chart. Estos son los que vas a modificar
 # en la Parte 5 para probar la sincronización automática de Argo CD.
 
-replicaCount: 2
+replicaCount: 4
 
 image:
   repository: nginxdemos/hello   # imagen pública simple que muestra su hostname, ideal para demos
