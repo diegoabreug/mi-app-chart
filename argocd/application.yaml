@@ -1,0 +1,22 @@
+# Argo CD Application that keeps the cluster in sync with this repo (GitOps).
+# Apply once with: kubectl apply -n argocd -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mi-app-gitops
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/diegoabreug/mi-app-chart.git
+    targetRevision: main
+    path: mi-app-chart
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: mi-app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
